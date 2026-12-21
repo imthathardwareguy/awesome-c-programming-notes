@@ -32,7 +32,7 @@ int main (void) {
 
 Item	Unit 	 Purchase
 
-		Price 	 Date
+	Price 	 Date
 
 583	    $13.50  10/24/2010
 ```
