@@ -37,7 +37,7 @@ They can be classified into two categories:
 
 Unary operators work on a single operand.
 
-Example:
+**Example:**
 
 ```c
 int i = +1;
@@ -57,7 +57,7 @@ The unary minus (`-`) changes the sign of the value.
 
 Binary operators work on two operands.
 
-Example:
+**Example:**
 
 ```c
 int result = 10 + 5;
@@ -71,6 +71,7 @@ Here:
 
 **Note:** The remainder operator (`%`) works only with integer types.
 
+**Note:** For more information refer to: [Operators in C](https://github.com/opcodec/awesome-c-programming-notes/blob/main/notes/02-c-basics.md) 
 ---
 
 ## 2. Operator Precedence and Associativity
@@ -113,7 +114,7 @@ i + (j * k)
 
 Parentheses can be used to control how expressions are grouped.
 
-Example:
+**Example:**
 
 ```c
 (i + j) * k
@@ -158,7 +159,7 @@ Therefore, the expression is grouped as:
 (10 - 5) - 2
 ```
 
-Result:
+**Result:**
 
 ```text
 3
@@ -212,7 +213,7 @@ k = 10 * i + j;     // k is now 55
 2. `j = i` copies the value of `i` into `j`.
 3. `k = 10 * i + j` evaluates the expression and stores the result in `k`.
 
-Calculation:
+**Calculation:**
 
 ```text
 k = 10 * 5 + 5
@@ -244,7 +245,7 @@ f = 136;     // f becomes 136.0
 ### Key Points
 
 1. C supports automatic type conversion during assignment.
-2. Converting a floating-point value to an integer discards its fractional part.
+2. Converting a floating-point value to an integer discards its fractional part, provided the value is within the integer type's range.
 3. Converting between data types may cause a loss of information.
 4. Not every type conversion is valid or safe.
 
@@ -270,7 +271,7 @@ Here:
 2. The assignment expression `b = 10` produces the value `10`.
 3. That value is assigned to `a`.
 
-Result:
+**Result:**
 
 ```text
 a = 10
@@ -309,7 +310,7 @@ Step by step:
 2. The resulting value `0` is assigned to `j`.
 3. The resulting value `0` is assigned to `i`.
 
-Final values:
+**Final Values:**
 
 ```text
 i = 0
@@ -395,7 +396,7 @@ However, it cannot be modified through `x` because it is declared with `const`.
 Therefore:
 
 ```c
-x = 20;  // Invalid
+x = 20; // Invalid
 ```
 
 **Key Point:** Every assignment destination must be a modifiable lvalue, but not every lvalue is modifiable.
@@ -429,3 +430,228 @@ x = 20;  // Invalid
 6. C supports automatic conversions between compatible data types.
 7. Assignment operators are right-associative.
 8. The left operand of an assignment must be a modifiable lvalue.
+
+---
+
+## 5. Compound Assignments in C
+
+Compound assignment operators are shorthand operators that combine an arithmetic or bitwise operation with assignment (`=`) in a single step.
+
+They modify the value of the left-hand variable and store the result back into it.
+
+For example, instead of writing:
+
+```c
+var = var + 1;
+```
+
+We can write:
+
+```c
+var += 1;
+```
+
+**Note:** For more information, refer to the *Operators in C* notes.
+
+---
+
+## 6. Increment and Decrement Operators
+
+One of the most common operations on variables is incrementing (adding 1) and decrementing (subtracting 1).
+
+We can achieve this using compound assignment operators.
+
+For example:
+
+```c
+i += 1;
+```
+
+However, C also provides the increment (`++`) and decrement (`--`) operators.
+
+### Example
+
+```c
+i++; // Increments i by 1
+i--; // Decrements i by 1
+```
+
+Although these operators look simple, they can sometimes cause confusion.
+
+### Important Points
+
+1. `++` and `--` can be used as prefix (`++i`, `--i`) or postfix (`i++`, `i--`) operators. The behavior depends on which form is used.
+2. Like assignment operators, `++` and `--` have side effects because they modify the value of their operand.
+
+---
+
+### Prefix Increment (`++i`)
+
+The prefix increment operator increases the value of a variable by 1 and produces the updated value.
+
+### Example
+
+```c
+int i = 1;
+
+printf("i is %d\n", ++i); // Prints "i is 2"
+printf("i is %d\n", i);   // Prints "i is 2"
+```
+
+### Output
+
+```text
+i is 2
+i is 2
+```
+
+Here, `++i` increments `i` before producing its value.
+
+---
+
+### Postfix Increment (`i++`)
+
+The postfix increment operator produces the current value of a variable and also increments it by 1.
+
+### Example
+
+```c
+int i = 1;
+
+printf("i is %d\n", i++); // Prints "i is 1"
+printf("i is %d\n", i);   // Prints "i is 2"
+```
+
+### Output
+
+```text
+i is 1
+i is 2
+```
+
+The first `printf()` displays the value of `i` before the increment.
+
+The second `printf()` displays the updated value of `i`.
+
+### Key Difference
+
+- `++i` → Increments `i` and produces the updated value.
+- `i++` → Produces the old value of `i` and increments it.
+
+---
+
+### Prefix Decrement (`--i`)
+
+The prefix decrement operator decreases the value of a variable by 1 and produces the updated value.
+
+### Example
+
+```c
+int i = 1;
+
+printf("i is %d\n", --i); // Prints "i is 0"
+printf("i is %d\n", i);   // Prints "i is 0"
+```
+
+### Output
+
+```text
+i is 0
+i is 0
+```
+
+---
+
+### Postfix Decrement (`i--`)
+
+The postfix decrement operator produces the current value of a variable and also decreases it by 1.
+
+### Example
+
+```c
+int i = 1;
+
+printf("i is %d\n", i--); // Prints "i is 1"
+printf("i is %d\n", i);   // Prints "i is 0"
+```
+
+### Output
+
+```text
+i is 1
+i is 0
+```
+
+---
+
+## 7. Expression Evaluation
+
+C uses operator precedence and associativity to determine how expressions containing multiple operators are grouped.
+
+The following table shows the relative precedence of the operators discussed in this chapter.
+
+| Precedence | Name | Operators | Associativity |
+| :--- | :--- | :--- | :--- |
+| 1 (Highest) | Postfix Increment/Decrement | `++`, `--` | Left-to-right |
+| 2 | Prefix Increment/Decrement, Unary Plus/Minus | `++`, `--`, `+`, `-` | Right-to-left |
+| 3 | Multiplicative | `*`, `/`, `%` | Left-to-right |
+| 4 | Additive | `+`, `-` | Left-to-right |
+| 5 (Lowest) | Assignment | `=`, `*=`, `/=`, `%=`, `+=`, `-=` | Right-to-left |
+
+### Example: Complex Expression
+
+Consider the following expression:
+
+```c
+a = b += c++ - d + --e / -f;
+```
+
+We can use operator precedence and associativity to understand how this expression is grouped.
+
+### Step 1: Postfix Increment
+
+The postfix increment operator (`++`) has the highest precedence.
+
+```c
+a = b += (c++) - d + --e / -f;
+```
+
+### Step 2: Prefix Decrement and Unary Minus
+
+Next, we group the prefix decrement (`--`) and unary minus (`-`).
+
+```c
+a = b += (c++) - d + (--e) / (-f);
+```
+
+### Step 3: Division
+
+The division operator (`/`) has higher precedence than addition and subtraction.
+
+```c
+a = b += (c++) - d + ((--e) / (-f));
+```
+
+### Step 4: Addition and Subtraction
+
+Addition and subtraction have the same precedence and are left-associative.
+
+```c
+a = b += ((c++) - d) + ((--e) / (-f));
+```
+
+### Step 5: Assignment
+
+Finally, assignment operators have the lowest precedence among the operators in this expression.
+
+They are right-associative.
+
+```c
+a = (b += (((c++) - d) + ((--e) / (-f))));
+```
+
+The expression is now fully parenthesized according to operator precedence and associativity.
+
+**Note:** Precedence and associativity determine how an expression is grouped, not necessarily the order in which its operands are evaluated.
+
+**Note:** For more information refer to: [Operators in C](https://github.com/opcodec/awesome-c-programming-notes/blob/main/notes/02-c-basics.md) 
